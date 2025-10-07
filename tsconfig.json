@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "outDir": "./dist",
+    "rootDir": "./app",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "baseUrl": "./app",
+    "paths": {
+      "app/*": [
+        "*"
+      ]
+    }
+  },
+  "include": [
+    "app/**/*"
+  ]
+}
