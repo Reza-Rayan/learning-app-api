@@ -6,7 +6,8 @@ import session from 'express-session';
 import MongoStore from 'connect-mongo';
 import * as mongoose from 'mongoose';
 import APIRouter from 'app/http/routes/api';
-import 'dotenv/config'; // ✅ Load .env variables
+import 'dotenv/config';
+import {responseTransformer} from "app/http/middlewares/responseTransformer"; // ✅ Load .env variables
 
 // ------------------------------------------------------------------------------------>
 
@@ -43,6 +44,7 @@ class Application {
                 autoRemove: 'native',
             }),
         }));
+        this.app.use(responseTransformer);
     }
 
     private async mongoConnection() {
