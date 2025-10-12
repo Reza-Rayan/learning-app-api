@@ -2,6 +2,7 @@ import {Request, Response, NextFunction} from 'express';
 import {body, validationResult} from 'express-validator';
 import User from 'app/http/models/User';
 import {Controller} from 'app/http/controllers/Controller';
+// --------------------------------------------------------------------------------------------->
 
 export default class RegisterController extends Controller {
     public validate() {
