@@ -1,10 +1,12 @@
 import express, {Application as ExpressApp, Request, Response} from 'express';
-import * as http from "node:http";
-import bodyParser from "body-parser";
-import cookieParser from "cookie-parser"
+import * as http from 'node:http';
+import bodyParser from 'body-parser';
+import cookieParser from 'cookie-parser';
 import session from 'express-session';
-import MongoStore from "connect-mongo";
-import * as mongoose from "mongoose";
+import MongoStore from 'connect-mongo';
+import * as mongoose from 'mongoose';
+import APIRouter from 'app/http/routes/api';
+import 'dotenv/config'; // ✅ Load .env variables
 
 // ------------------------------------------------------------------------------------>
 
@@ -14,9 +16,11 @@ class Application {
 
     constructor() {
         this.app = express();
-        this.mongoUri = 'mongodb://127.0.0.1:27017/blog_db';
+        this.mongoUri = String(process.env.MONGO_URI);
         this.setupConfig();
         this.mongoConnection();
+        this.setupRoutes();
+        this.start(Number(process.env.PORT) || 3000);
     }
 
     public start(port: number = 3000) {
@@ -26,11 +30,11 @@ class Application {
 
     private setupConfig() {
         this.app.use(express.static('public'));
-        this.app.use(express.json());
-        this.app.use(express.urlencoded({extended: true}));
-        this.app.use(cookieParser('my-cookie-secret'));
+        this.app.use(bodyParser.json());
+        this.app.use(bodyParser.urlencoded({extended: true}));
+        this.app.use(cookieParser(process.env.COOKIE_SECRET || 'default-cookie-secret'));
         this.app.use(session({
-            secret: 'SecretKey',
+            secret: String(process.env.SESSION_SECRET),
             resave: false,
             saveUninitialized: false,
             store: MongoStore.create({
@@ -51,7 +55,9 @@ class Application {
         }
     }
 
+    private setupRoutes() {
+        this.app.use('/api', APIRouter);
+    }
 }
-
 
 export default Application;
