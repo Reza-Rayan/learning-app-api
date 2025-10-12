@@ -41,7 +41,7 @@ export default class CreateCourseController extends Controller {
             const userId = req.user?.id;
 
             const user = await User.findById(userId);
-            if (!user || user.role !== "student") {
+            if (!user || user.role !== "admin") {
                 res.status(403).json({message: "Access denied. Only admins can create courses."});
                 return;
             }
