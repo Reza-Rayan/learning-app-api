@@ -16,7 +16,8 @@ export default class CourseController extends Controller {
 
             const courses = await Course.find(filter)
                 .populate("instructor", "name email role")
-                .populate("students", "name email");
+                .populate("students", "name email")
+                .populate("lessons", "title description duration")
 
             res.status(200).json({courses});
 
@@ -32,7 +33,8 @@ export default class CourseController extends Controller {
             const {id} = req.params;
             const course = await Course.findById(id)
                 .populate("instructor", "name email role")
-                .populate("students", "name email");
+                .populate("students", "name email")
+                .populate("lessons", "title description duration isPublished");
 
             if (!course) {
                 return res.status(404).json({message: "Course not found"});
