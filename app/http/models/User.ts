@@ -1,4 +1,4 @@
-import {Document, model, Schema} from "mongoose";
+import {Document, model, Schema, Types} from "mongoose";
 import bcrypt from 'bcrypt';
 
 // --------------------------------------------------------------------------->
@@ -7,6 +7,7 @@ export interface IUser extends Document {
     email: string;
     password: string;
     role: 'student' | 'admin';
+    courses: Types.ObjectId[];
 
     comparePassword(password: string): Promise<boolean>;
 }
@@ -20,6 +21,13 @@ const UserSchema = new Schema<IUser>({
         enum: ['student', 'admin'],
         default: 'student',
     },
+    courses: [
+        {
+            type: Schema.Types.ObjectId,
+            ref: "Course",
+        },
+    ],
+
 }, {timestamps: true});
 
 
