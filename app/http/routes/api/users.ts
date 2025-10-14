@@ -4,7 +4,8 @@ import {authMiddleware} from "app/http/middlewares/authMiddleware";
 import UserController from "app/http/controllers/users/UserController";
 import DeleteUserController from "app/http/controllers/users/DeleteUserController";
 import UpdateUserController from "app/http/controllers/users/UpdateUserController";
-// ---------------------------------------------------------->
+import PromoteUserController from "app/http/controllers/users/PromoteUserController";
+// ----------------------------------------------------------------------------------------------->
 
 const UserRouter = Router();
 // Controllers
@@ -12,6 +13,7 @@ const createUserController = new CreateUserController();
 const userController = new UserController();
 const deleteUserController = new DeleteUserController();
 const updateUserController = new UpdateUserController();
+const promoteUserController = new PromoteUserController();
 
 
 UserRouter.post("/",
@@ -38,6 +40,11 @@ UserRouter.delete("/:id",
 UserRouter.patch("/:id",
     authMiddleware,
     updateUserController.update.bind(updateUserController)
+);
+
+UserRouter.patch("/:id/promote",
+    authMiddleware,
+    promoteUserController.promote.bind(promoteUserController)
 );
 
 
