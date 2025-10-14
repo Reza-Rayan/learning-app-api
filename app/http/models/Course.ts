@@ -16,13 +16,7 @@ const CourseSchema = new Schema<ICourse>(
             default: 'beginner',
         },
         thumbnail: {type: String},
-        lessons: [
-            {
-                title: {type: String, required: true},
-                content: {type: String, required: true},
-                duration: {type: Number},
-            },
-        ],
+        lessons: [{type: Schema.Types.ObjectId, ref: "Lesson"}],
         isPublished: {type: Boolean, default: false},
     },
     {timestamps: true}

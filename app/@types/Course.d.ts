@@ -1,4 +1,4 @@
-import {Document, Types} from "mongoose";
+import mongoose, {Document, Types} from "mongoose";
 
 export interface ICourse extends Document {
     title: string;
@@ -9,11 +9,7 @@ export interface ICourse extends Document {
     category: string;
     level: 'beginner' | 'intermediate' | 'advanced';
     thumbnail?: string;
-    lessons: {
-        title: string;
-        content: string;
-        duration?: number; // in minutes
-    }[];
+    lessons: mongoose.Types.ObjectId[];
     isPublished: boolean;
     createdAt?: Date;
     updatedAt?: Date;
