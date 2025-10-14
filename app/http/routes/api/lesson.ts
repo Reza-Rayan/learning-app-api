@@ -16,6 +16,8 @@ LessonRouter.post("/:courseId",
 LessonRouter.get("/:courseId",
     showLessonController.index.bind(showLessonController),
 )
+LessonRouter.get("/show/:lessonId",
+    showLessonController.show.bind(showLessonController))
 
 
 export default LessonRouter;

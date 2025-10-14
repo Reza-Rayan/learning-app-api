@@ -6,7 +6,7 @@ import Course from "app/http/models/Course";
 
 
 export default class LessonController extends Controller {
-    async index(req: Request, res: Response, next: NextFunction) {
+    public async index(req: Request, res: Response, next: NextFunction) {
         try {
             const {courseId} = req.params;
             const course = await Course.findById(courseId)
@@ -20,11 +20,24 @@ export default class LessonController extends Controller {
                 .populate("course", "title description instructor isPublished students level");
 
             return res.status(200).json({
-                data: {
-                    lessons,
-                },
+                lessons
             });
 
+        } catch (error) {
+            next(error);
+        }
+    }
+
+    public async show(req: Request, res: Response, next: NextFunction) {
+        try {
+            const {lessonId} = req.params;
+
+
+            const lesson = await Lesson.findById(lessonId)
+                .populate("course", "title description instructor isPublished students level");
+            return res.status(200).json({
+                lesson
+            })
         } catch (error) {
             next(error);
         }
