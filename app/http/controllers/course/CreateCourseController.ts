@@ -45,6 +45,7 @@ export default class CreateCourseController extends Controller {
                 res.status(403).json({message: "Access denied. Only admins can create courses."});
                 return;
             }
+            const thumbnailPath = req.file ? `/uploads/courses/banners/${req.file.filename}` : undefined;
 
             const course = new Course({
                 title,
@@ -52,6 +53,7 @@ export default class CreateCourseController extends Controller {
                 price,
                 category,
                 instructor: user._id,
+                thumbnail: thumbnailPath,
             });
 
             await course.save();

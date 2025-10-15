@@ -45,6 +45,10 @@ export default class UpdateCourseController extends Controller {
                 return res.status(403).json({message: "Access denied. Only admin or course instructor can update."});
             }
 
+            if (req.file) {
+                course.thumbnail = `/uploads/courses/banners/${req.file.filename}`;
+            }
+
             // Update fields if provided
             const {title, description, price, category, level, isPublished} = req.body;
             if (title !== undefined) course.title = title;
